@@ -23,6 +23,8 @@ Claude looks at your teaching resource, writes the listing (title, description, 
 | **ZIP file** | One file that holds other files inside it, like an envelope |
 | **Browser** | The app you use to visit websites, such as Chrome, Edge, or Safari |
 | **Draft** | A listing that is saved but not for sale yet |
+| **TPT** | Short for Teachers Pay Teachers |
+| **Export** | A file with a list of your products from another site |
 
 ## Part 1: Choose how you will use Claude
 
@@ -170,6 +172,53 @@ Start with **one** product. You can do more later.
 
 **✅ Check:** The two Dimensions numbers are the same, such as 1000 x 1000. Your product folder has one resource file and one square cover.
 
+## Coming from Teachers Pay Teachers? Read this first
+
+Not coming from Teachers Pay Teachers (TPT)? **Skip to Part 6.**
+
+**Check your TPT membership**
+
+- [ ] Find out if you are a TPT **Exclusive Seller**. TPT says Exclusive Sellers can't list their digital resources for sale on other sites. If you are one, or you aren't sure, ask TPT before you go on. TPT says **Basic** Sellers can sell on other sites.
+
+**Do you have an export of your TPT products?**
+
+An **export** (some people say "backup") is a file that lists your products with their titles, descriptions, prices, and more. If you have one, Claude can use it so you don't have to type everything again.
+
+- [ ] Find your export file. Look at its name or icon:
+
+| It looks like | What it is | Can Claude use it? |
+|---|---|---|
+| Opens in your browser, or ends in **.html** | A web page file | Yes |
+| Opens in Excel, Numbers, or Google Sheets, or ends in **.csv** or **.xlsx** | A spreadsheet | Yes |
+| A sales report with only titles and money amounts | A list of sales | No. It doesn't have your descriptions |
+
+- **Is it in Google Sheets?** Open it, click **File**, then **Download**, then **Microsoft Excel (.xlsx)**.
+- **Is it in Numbers on a Mac?** Open it, click **File**, then **Export To**, then **Excel**.
+- **No export?** That's fine. Open your product on TPT, copy the title and description, and paste them into your message to Claude in Part 6.
+
+**Put it where Claude can use it**
+
+- [ ] **Desktop app:** Copy the export into your **My Edusaic Resources** folder, next to your product folders.
+- [ ] **Website:** You will attach it in Part 6, the same way you attach your cover.
+
+You still need your product files, cover, and preview from Part 5. Most exports only have the words.
+
+**In Part 6, use this message instead**
+
+> Please use the Edusaic resource upload skill. I am new to this, so use simple words. I am moving from Teachers Pay Teachers, and I have an export of my products. Use it to prepare one Edusaic listing for [Fraction Task Cards]. Take out anything about Teachers Pay Teachers. Show me the listing before you do anything else.
+
+- **Desktop app:** add this to the end: **"My files and the export are in a folder on my Desktop called My Edusaic Resources."**
+- **Website:** add this to the end: **"Give me each part to copy and paste, in the same order as the Edusaic form."**
+
+**✅ Check:** When Claude shows you the listing, also look for these:
+
+- [ ] It is the right product.
+- [ ] It doesn't say TPT or Teachers Pay Teachers anywhere.
+- [ ] The price is the one you want. Your old price may not be right for Edusaic.
+- [ ] It doesn't have reviews from TPT. TPT's rules don't let sellers reuse buyer reviews on other sites without TPT's written permission.
+
+Do **one** product first, even if you have hundreds. When you're happy with it, ask Claude to help with the next few.
+
 ## Part 6: Ask Claude to prepare your listing
 
 ### If you use the website
@@ -271,6 +320,8 @@ Using the desktop app with many products? Try saying: **"Check all the products 
 | I don't see **Cowork** | It needs a paid plan. You can use the website steps instead |
 | Claude can't find my folder | Check that the folder is on your Desktop and the name matches. Tell Claude the exact name |
 | Files in OneDrive, iCloud, or Dropbox won't open | They may only be online. Open each file once on your computer, close it, and try again |
+| Claude can't read my TPT export | Make sure it isn't a sales report. If it's a spreadsheet, open it, save it as an Excel file (.xlsx), and try that one |
+| Claude picked the wrong TPT product | Tell Claude the exact title from TPT |
 | A tag or subject isn't in the Edusaic list | Edusaic may have changed it. Skip it, or pick another that fits |
 | The draft says **Missing info to publish** | Look for an empty box or a missing file. The resource, cover, and subject are common ones |
 | Something else | Tell Claude what you see, in your own words. You can also attach a picture of your screen |

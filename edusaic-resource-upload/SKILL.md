@@ -1,6 +1,6 @@
 ---
 name: edusaic-resource-upload
-description: Check a seller's teaching resource files and turn them into complete Edusaic listings, saved as drafts. Use this whenever someone wants to upload, list, draft, prepare, check, or bulk-add resources or products on Edusaic, move a store from another marketplace to Edusaic, or fix or fill in fields on existing Edusaic listings, for any subject or grade level.
+description: Check a seller's teaching resource files and turn them into complete Edusaic listings, saved as drafts. Use this whenever someone wants to upload, list, draft, prepare, check, or bulk-add resources or products on Edusaic, move a store from Teachers Pay Teachers (TPT) or another marketplace to Edusaic, use a TPT export or store backup (HTML, CSV, Excel) to create listings, or fix or fill in fields on existing Edusaic listings, for any subject or grade level.
 ---
 
 # Edusaic resource upload
@@ -15,6 +15,7 @@ This skill grew out of uploading well over 100 real listings. Most of the detail
 |---|---|
 | `references/edusaic-form.md` | Backup copy of the field reference, for when the Google Doc can't be opened |
 | `references/filling-the-form.md` | Before touching the Edusaic site. How each control behaves, attaching files, known problems |
+| `references/moving-from-tpt.md` | When the seller is coming from Teachers Pay Teachers or has an export of old listings (HTML, CSV, Excel, JSON, or folders) |
 | `scripts/check-batch.js` | Before asking for approval. Checks the batch file against the limits and the files on disk (needs Node.js, nothing else) |
 
 ## Field knowledge: read the Google Doc first
@@ -49,12 +50,12 @@ If it doesn't, ask the setup questions below. Offer the default for each so the 
 | Question | Default |
 |---|---|
 | Where are the product files, and how are they organized? | One folder per product |
-| Where does listing information come from: an export or backup of another store, a spreadsheet, existing documents, or should you draft it from the files? | Draft from the files, for the seller to review |
+| Where does listing information come from: a Teachers Pay Teachers export or backup (HTML, CSV, or Excel), a spreadsheet, existing documents, or should you draft it from the files? | Draft from the files, for the seller to review |
 | Which subjects and grades do you usually write for? | Decide per product |
 | How should prices be set? | The price in the seller's source. If there is none, ask; never guess a price |
 | Do you follow a title pattern? | See "Titles" |
 | Any words to avoid or spellings to insist on? | None |
-| Are you moving from another marketplace? If so, which one, and what is your old store's address? | No |
+| Are you moving from Teachers Pay Teachers or another marketplace? If so, what is your old store's address, and will you keep selling there? | No |
 | What should happen to a product's folder once its draft is confirmed? | Leave it where it is and record it in the log. Option: move it to a `Done` folder |
 
 Template for the file:
@@ -212,11 +213,14 @@ Give the seller the number of drafts saved with their Edusaic IDs, anything skip
 
 ## Moving from another marketplace
 
-- **Take out references to the old marketplace** in titles, descriptions, and upload file names: its name and abbreviation, links to it, "more resources HERE" links, "also available in the bundle" lines, and sale or savings text. Those links send buyers away or stop making sense.
-- **Inside product files**, look for links to the seller's own old store (credits pages, footers, terms of use) and ask whether to update them before uploading. Keep credit links to clip-art artists and other creators, because their licenses often require them.
-- **Match products to old listings** by topic and type, and mark uncertain matches Check. Product folder names are often abbreviated.
-- **Map old tags to Edusaic's.** For example, assessments become "Tests & Assessments", and handouts have no equivalent, so choose what fits or leave them out.
-- **Reviews:** Edusaic has no field for reviews from elsewhere. If the seller wants to mention past feedback, a short, honest "What teachers say" summary can go at the end of the description. Base it only on real reviews, don't leave out problems in a way that misleads, and suggest the seller check that the old marketplace's terms allow reusing them.
+Many sellers come from Teachers Pay Teachers (TPT) with an export of their listings as HTML, CSV, or Excel. Read `references/moving-from-tpt.md` before opening the export. It covers reading each kind of file, mapping the fields, and cleaning up the text. The main points:
+
+- **Ask about TPT's Exclusive Seller membership first.** It doesn't allow digital resources to be listed for sale on other marketplaces.
+- **The export replaces Step 3's drafting, not its checks.** Old listings can have titles that are too long, wide grade ranges, and tags Edusaic doesn't have.
+- **Take out references to the old marketplace** in titles, descriptions, and upload file names: its name, links to it, "more resources HERE" and bundle lines, and sale text.
+- **Look inside product files** for links to the seller's own old store, and ask whether to update them. Keep credit links to clip-art artists and other creators.
+- **Don't carry over reviews.** TPT's terms restrict sellers from republishing buyer reviews elsewhere, and Edusaic has no field for them.
+- **Start with one product**, then work in batches.
 
 ## Editing existing listings
 

@@ -7,7 +7,7 @@ This skill helps teacher-authors get their resources onto [Edusaic](https://www.
 - fill in the Edusaic form and attach the files
 - save every new listing as a **draft**, then reopen it to confirm everything was saved
 
-It works for any subject and grade level, and has extra help for sellers moving from another marketplace. It is based on lessons from uploading well over 100 real listings.
+It works for any subject and grade level, and can use an export of your Teachers Pay Teachers listings if you are moving from there. It is based on lessons from uploading well over 100 real listings.
 
 **It doesn't publish your drafts.** You review each one on Edusaic and publish it yourself.
 
@@ -80,7 +80,7 @@ Say what you want in your own words, for example:
 - "Check the products in my My Resources folder and tell me what's ready for Edusaic."
 - "Prepare Edusaic listings for these five products."
 - "Upload the ready ones to Edusaic as drafts."
-- "I'm moving my store to Edusaic. Here's an export of my old listings."
+- "I'm moving from Teachers Pay Teachers. Here's an export of my listings."
 
 In Claude Code you can also type `/edusaic-resource-upload`.
 
@@ -100,6 +100,38 @@ You sign in to Edusaic yourself, and Claude never needs your password. Allow abo
 
 Check each draft on Edusaic, especially the price, and publish it when you're happy.
 
+## Moving from Teachers Pay Teachers
+
+If you have an export or backup of your TPT listings, Claude can use it so you don't have to retype everything.
+
+**What works:** an HTML file, a CSV or Excel spreadsheet, a JSON file, or a set of folders with one per product. Layouts differ between export tools, so Claude looks at yours first and shows you how it plans to match the columns.
+
+**What doesn't:** a TPT sales report. It has titles and sales, but no descriptions, grades, or tags.
+
+**How to do it**
+
+1. Put the export in the same folder as your product files, or attach it to your chat.
+2. Tell Claude: "I'm moving from Teachers Pay Teachers. Use this export to prepare my Edusaic listings. Start with one product."
+3. Answer a few questions about grades, prices, and which products to do first.
+4. Check the first draft on Edusaic, then continue in batches.
+
+**What Claude does with it**
+
+- Matches titles, descriptions, prices, grades, subjects, tags, page counts, and answer keys to Edusaic's fields
+- Shortens titles over 80 characters, and suggests narrower grade ranges
+- Removes TPT names, store links, and sale text
+- Matches each listing to its files, and lists anything missing or uncertain
+- Leaves your export and product files unchanged
+
+The export usually holds only the listing text. You still need the product files, covers, and previews.
+
+**Check TPT's rules first**
+
+- **Exclusive Sellers:** TPT says Exclusive Sellers may not list digital educational resources for sale on other marketplaces. Basic Sellers can. See [TPT's Exclusive Seller FAQ](https://help.teacherspayteachers.com/hc/en-us/articles/53904743536276-Exclusive-Seller-FAQs-for-New-Sellers-and-Basic-Sellers).
+- **Reviews:** [TPT's Terms of Service](https://www.teacherspayteachers.com/Terms-of-Service) don't allow sellers to republish buyer reviews elsewhere for commercial purposes without TPT's written consent, so the skill leaves them out.
+
+These were current in December 2026 and may change.
+
 ## Edit the skill
 
 For your own preferences, change your seller profile and leave the skill alone. Edit the skill when you want to change how it works for everyone.
@@ -109,6 +141,7 @@ For your own preferences, change your seller profile and leave the skill alone. 
 | `SKILL.md` | The steps, ground rules, and advice on titles and descriptions |
 | `references/edusaic-form.md` | The backup copy of the [Google Doc](https://docs.google.com/document/d/164AcsXyMd2lOUAedggL3yJvEUtSs-pvX3VD4K0re6sM/edit?tab=t.0#heading=h.875h16jynlq5). Update it now and then so the two match |
 | `references/filling-the-form.md` | How the Edusaic site behaves and how files are attached |
+| `references/moving-from-tpt.md` | How Teachers Pay Teachers exports are read, matched, and cleaned up |
 | `scripts/check-batch.js` | The automatic check of listings before upload |
 
 Things to know when editing:
@@ -136,9 +169,10 @@ These hold your own business details or your sign-in, so keep them out of a publ
 
 - `edusaic-seller-profile.md`
 - `edusaic-batch-*.json` and `edusaic-progress.json`
+- your Teachers Pay Teachers export
 - the `edusaic-uploader` folder, whose browser profile contains your live Edusaic sign-in
 
-The `.gitignore` in this repo already leaves them out.
+The `.gitignore` in this repo leaves out all of these except your export, because its file name can be anything. Keep the export outside the repo folder.
 
 ## Troubleshooting
 
