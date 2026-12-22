@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks an Edusaic batch file before upload. Reads only; changes nothing.
-// Usage: node check-batch.js <batch.json> [--root <product folder>] [--avoid "word,phrase"]
+// Usage: node check-batch.js <batch.json> [--root <product folder>] [--doc <doc.md>] [--avoid "word,phrase"]
+// --doc is the Edusaic Back End Reference Google Doc saved as Markdown.
 // Exit code: 0 = no errors, 1 = errors found, 2 = could not run.
 const fs = require('fs');
 const path = require('path');
@@ -18,19 +19,20 @@ function stop(message) {
 function parseArgs(argv) {
   const args = { avoid: [] };
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--root' || argv[i] === '--avoid') {
+    if (['--root', '--doc', '--avoid'].includes(argv[i])) {
       const value = argv[++i];
       if (value === undefined) stop(`${argv[i - 1]} needs a value`);
       if (argv[i - 1] === '--root') args.root = value;
+      else if (argv[i - 1] === '--doc') args.doc = value;
       else args.avoid = value.split(',').map((s) => s.trim()).filter(Boolean);
     } else if (!args.batch) args.batch = argv[i];
     else stop(`Unexpected argument: ${argv[i]}`);
   }
-  if (!args.batch) stop('Usage: node check-batch.js <batch.json> [--root <product folder>] [--avoid "word,phrase"]');
+  if (!args.batch) stop('Usage: node check-batch.js <batch.json> [--root <product folder>] [--doc <doc.md>] [--avoid "word,phrase"]');
   return args;
 }
 
-// Option lists come from the reference file, so there is one place to update.
+// The backup copy of the option lists.
 function loadOptions(file) {
   const lists = {};
   for (const section of fs.readFileSync(file, 'utf8').split(/^## /m).slice(1)) {
@@ -38,6 +40,27 @@ function loadOptions(file) {
     lists[name] = new Set([...section.matchAll(/^\*\*[^*\n]+:\*\* (.+)$/gm)]
       .flatMap((m) => m[1].split(';').map((s) => s.trim())));
   }
+  return lists;
+}
+
+// Reads the same lists from the Google Doc's Markdown: level 2 headings are
+// fields, bullets are options, and some level 3 headings are options too.
+function loadDoc(file) {
+  const clean = (s) => s.replace(/\\(.)/g, '$1').replace(/\*/g, '')
+    .replace(/\s*\((new|max|top level)\b[^)]*\)/gi, '').trim();
+  const lists = {};
+  let current = null;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const heading = line.match(/^(#{1,3})\s+(.*)$/);
+    const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+    if (heading && heading[1].length < 3) {
+      const name = clean(heading[2]);
+      current = ['Grades', 'File Format', 'Subject', 'Tags'].includes(name) ? (lists[name] = new Set()) : null;
+    } else if (heading && current && /\(top level/i.test(heading[2])) current.add(clean(heading[2]));
+    else if (bullet && current) current.add(clean(bullet[1]));
+  }
+  const missing = ['Grades', 'File Format', 'Subject', 'Tags'].filter((n) => !lists[n] || lists[n].size < 5);
+  if (missing.length) stop(`Could not find these lists in ${file}: ${missing.join(', ')}. Save the doc with its headings and bullets.`);
   return lists;
 }
 
@@ -75,7 +98,7 @@ function imageSize(file) {
 function checkItem(item, ctx) {
   const errors = [];
   const warnings = [];
-  const { options, root, avoid } = ctx;
+  const { options, doc, root, avoid } = ctx;
   const title = item.title || '';
   const html = item.description_html || '';
   const text = html.replace(/<[^>]*>/g, ' ').trim();
@@ -102,7 +125,8 @@ function checkItem(item, ctx) {
     if (values.length > max) errors.push(`${values.length} ${label} (limit ${max})`);
     if (new Set(values).size !== values.length) warnings.push(`repeated ${label}`);
     for (const v of values) {
-      if (!options[listName].has(v)) warnings.push(`"${v}" is not in the known list for ${label}`);
+      if (doc && !doc[listName].has(v)) warnings.push(`"${v}" is not in the Google Doc's list for ${label}; check the live form`);
+      else if (!doc && !options[listName].has(v)) warnings.push(`"${v}" is not in the backup list for ${label}; check the Google Doc`);
     }
   };
   checkList('grades', 'grades', Infinity, 'Grades');
@@ -175,11 +199,16 @@ if (!Array.isArray(batch)) stop('The batch file must be a JSON array of products
 if (args.root && !fs.existsSync(args.root)) stop(`Product folder not found: ${args.root}`);
 
 const options = loadOptions(path.join(__dirname, '..', 'references', 'edusaic-form.md'));
+let doc = null;
+if (args.doc) {
+  if (!fs.existsSync(args.doc)) stop(`Doc file not found: ${args.doc}`);
+  doc = loadDoc(args.doc);
+}
 const seen = new Map();
 let errorCount = 0;
 let warningCount = 0;
 batch.forEach((item, i) => {
-  const { errors, warnings } = checkItem(item, { options, root: args.root, avoid: args.avoid });
+  const { errors, warnings } = checkItem(item, { options, doc, root: args.root, avoid: args.avoid });
   const key = (item.title || '').trim().toLowerCase();
   if (key && seen.has(key)) errors.push(`same title as product ${seen.get(key)}`);
   else if (key) seen.set(key, i + 1);

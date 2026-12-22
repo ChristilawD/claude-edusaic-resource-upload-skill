@@ -1,6 +1,8 @@
 # Edusaic form reference
 
-Limits, file rules, and dropdown values for the Edusaic resource form, last compared with the live form in mid-December 2026. Edusaic adds options as sellers ask for them. If the live form differs, follow the live form and tell the seller.
+**This is a backup copy.** The main source is the [Edusaic Back End Reference](https://docs.google.com/document/d/164AcsXyMd2lOUAedggL3yJvEUtSs-pvX3VD4K0re6sM/edit?tab=t.0#heading=h.875h16jynlq5) Google Doc. Use this file only when the doc can't be opened.
+
+Copied from the doc's December 13, 2026 version and compared with the live form in mid-December 2026. The live form differed from the doc in its tags, and this copy follows the live form: "For Authors" was a tag group (Clip Art, Fonts, Page Borders and Design, Templates) and no longer listed under Audience, "Foldables" was new, and "Flip Books" was gone.
 
 `scripts/check-batch.js` reads the option lists from this file, so keep the headings and the `**Group:** item; item` layout when you update it.
 

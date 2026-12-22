@@ -11,7 +11,17 @@ It works for any subject and grade level, and has extra help for sellers moving 
 
 **It doesn't publish your drafts.** You review each one on Edusaic and publish it yourself.
 
+**New to Claude or GitHub?** Follow the [step-by-step beginner guide](BEGINNER-GUIDE.md) instead. It has checklists for Windows and Mac.
+
 This is a community project. It is not made or endorsed by Edusaic or Anthropic.
+
+## Where the field information comes from
+
+The skill gets Edusaic's field rules, limits, and dropdown options from this Google Doc:
+
+**[Edusaic Back End Reference](https://docs.google.com/document/d/164AcsXyMd2lOUAedggL3yJvEUtSs-pvX3VD4K0re6sM/edit?tab=t.0#heading=h.875h16jynlq5)**
+
+Claude reads it at the start of every run, so updates to the doc are picked up without changing the skill. Anyone with the link can view it. If Claude can't open the doc, it uses the backup copy in `references/edusaic-form.md` and tells you. If the doc and the live Edusaic form disagree, the live form wins.
 
 ## What you need
 
@@ -97,7 +107,7 @@ For your own preferences, change your seller profile and leave the skill alone. 
 | File | What it controls |
 |---|---|
 | `SKILL.md` | The steps, ground rules, and advice on titles and descriptions |
-| `references/edusaic-form.md` | Edusaic's limits and dropdown options. Update this when Edusaic adds a tag or subject |
+| `references/edusaic-form.md` | The backup copy of the [Google Doc](https://docs.google.com/document/d/164AcsXyMd2lOUAedggL3yJvEUtSs-pvX3VD4K0re6sM/edit?tab=t.0#heading=h.875h16jynlq5). Update it now and then so the two match |
 | `references/filling-the-form.md` | How the Edusaic site behaves and how files are attached |
 | `scripts/check-batch.js` | The automatic check of listings before upload |
 
@@ -115,10 +125,10 @@ After editing, make a new ZIP that contains the `edusaic-resource-upload` folder
 Optional, and needs Node.js:
 
 ```
-node edusaic-resource-upload/scripts/check-batch.js my-batch.json --root "path/to/My Resources" --avoid "word one,word two"
+node edusaic-resource-upload/scripts/check-batch.js my-batch.json --root "path/to/My Resources" --doc edusaic-doc.md --avoid "word one,word two"
 ```
 
-It only reads files. It lists errors to fix and warnings to look at.
+It only reads files. It lists errors to fix and warnings to look at. `--doc` is optional: in the Google Doc, choose **File > Download > Markdown (.md)** and give the path to that file.
 
 ## Before you share your copy
 
@@ -136,7 +146,7 @@ The `.gitignore` in this repo already leaves them out.
 |---|---|
 | Claude doesn't use the skill | Check that it's switched on, and mention "Edusaic" in your request |
 | A draft says "Missing info to publish" | A required field or file is missing. Ask Claude to compare the draft with the batch file |
-| A tag or subject isn't found | Edusaic may have changed its list. Update `references/edusaic-form.md` |
+| A tag or subject isn't found | Edusaic may have changed its list. Check the live form and the [Google Doc](https://docs.google.com/document/d/164AcsXyMd2lOUAedggL3yJvEUtSs-pvX3VD4K0re6sM/edit?tab=t.0#heading=h.875h16jynlq5) |
 | Claude can't attach files | Browser extensions often can't. Run Claude on the computer that holds the files, or attach them by hand |
 | The run stopped partway | Ask Claude to resume. It keeps a log of what is finished |
 
