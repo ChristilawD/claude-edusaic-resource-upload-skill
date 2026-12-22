@@ -1,0 +1,10 @@
+# Seller details and run files
+edusaic-seller-profile.md
+edusaic-batch-*.json
+edusaic-progress.json
+
+# Browser automation, including a signed-in browser profile
+edusaic-uploader/
+node_modules/
+
+.DS_Store
